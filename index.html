@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR BLU — Fine Dining & Kitchen</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Space+Grotesk:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        noir: {
+                            50: '#e8eaf0',
+                            100: '#c5c9d9',
+                            200: '#9ea5be',
+                            300: '#7781a3',
+                            400: '#5a6590',
+                            500: '#3d4a7d',
+                            600: '#374272',
+                            700: '#2f3965',
+                            800: '#273058',
+                            900: '#0a0a0f',
+                            950: '#050508'
+                        },
+                        blu: {
+                            50: '#e6f4ff',
+                            100: '#b3e0ff',
+                            200: '#80ccff',
+                            300: '#4db8ff',
+                            400: '#1aa3ff',
+                            500: '#0077e6',
+                            600: '#005bb4',
+                            700: '#004082',
+                            800: '#002a50',
+                            900: '#001a33'
+                        },
+                        accent: '#00d4ff',
+                        glow: '#0088cc'
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        body: ['Space Grotesk', 'sans-serif'],
+                        elegant: ['Cormorant Garamond', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #050508;
+            color: #e8eaf0;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        
+         ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #0077e6;
+            border-radius: 3px;
+        }
+        
+         ::-webkit-scrollbar-thumb:hover {
+            background: #00d4ff;
+        }
+        /* Noise Texture */
+        
+        .noise::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+        /* Glowing Blue Line */
+        
+        .glow-line {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #0077e6, #00d4ff, #0077e6, transparent);
+            box-shadow: 0 0 10px #0077e6, 0 0 30px rgba(0, 119, 230, 0.3);
+        }
+        /* Hero Parallax Gradient */
+        
+        .hero-gradient {
+            background: radial-gradient(ellipse 80% 60% at 20% 80%, rgba(0, 119, 230, 0.15) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 20%, rgba(0, 212, 255, 0.08) 0%, transparent 50%), radial-gradient(ellipse 100% 80% at 50% 50%, rgba(10, 10, 15, 0.9) 0%, #050508 100%);
+        }
+        /* Floating Animation */
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg)
+            }
+            33% {
+                transform: translateY(-15px) rotate(1deg)
+            }
+            66% {
+                transform: translateY(-8px) rotate(-1deg)
+            }
+        }
+        
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .float-delay-1 {
+            animation-delay: -2s;
+        }
+        
+        .float-delay-2 {
+            animation-delay: -4s;
+        }
+        /* Glow Pulse */
+        
+        @keyframes glowPulse {
+            0%,
+            100% {
+                box-shadow: 0 0 5px rgba(0, 119, 230, 0.3), 0 0 20px rgba(0, 119, 230, 0.1)
+            }
+            50% {
+                box-shadow: 0 0 15px rgba(0, 119, 230, 0.5), 0 0 40px rgba(0, 119, 230, 0.2)
+            }
+        }
+        
+        .glow-pulse {
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+        /* Text Reveal */
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px)
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Stagger children */
+        
+        .stagger-children .reveal:nth-child(1) {
+            transition-delay: 0.05s;
+        }
+        
+        .stagger-children .reveal:nth-child(2) {
+            transition-delay: 0.15s;
+        }
+        
+        .stagger-children .reveal:nth-child(3) {
+            transition-delay: 0.25s;
+        }
+        
+        .stagger-children .reveal:nth-child(4) {
+            transition-delay: 0.35s;
+        }
+        
+        .stagger-children .reveal:nth-child(5) {
+            transition-delay: 0.45s;
+        }
+        
+        .stagger-children .reveal:nth-child(6) {
+            transition-delay: 0.55s;
+        }
+        /* Magnetic Button */
+        
+        .magnetic-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .magnetic-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.2), transparent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .magnetic-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        /* Card Hover Tilt */
+        
+        .tilt-card {
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+        }
+        
+        .tilt-card:hover {
+            box-shadow: 0 20px 60px -15px rgba(0, 119, 230, 0.3), 0 0 0 1px rgba(0, 212, 255, 0.15);
+        }
+        /* Rotating Border */
+        
+        @keyframes rotateBorder {
+            0% {
+                transform: rotate(0deg)
+            }
+            100% {
+                transform: rotate(360deg)
+            }
+        }
+        
+        .rotating-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: conic-gradient(from 0deg, transparent, #0077e6, #00d4ff, transparent, transparent);
+            border-radius: inherit;
+            animation: rotateBorder 4s linear infinite;
+            z-index: -1;
+        }
+        
+        .rotating-border::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            background: #0a0a0f;
+            border-radius: inherit;
+            z-index: -1;
+        }
+        /* Marquee */
+        
+        @keyframes marquee {
+            0% {
+                transform: translateX(0)
+            }
+            100% {
+                transform: translateX(-50%)
+            }
+        }
+        
+        .marquee-track {
+            animation: marquee 25s linear infinite;
+        }
+        
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+        /* Image Reveal */
+        
+        .img-reveal {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .img-reveal::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a0a0f;
+            transform: scaleX(1);
+            transform-origin: right;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        
+        .img-reveal.active::after {
+            transform: scaleX(0);
+        }
+        /* Diagonal Section */
+        
+        .diagonal-section {
+            clip-path: polygon(0 5%, 100% 0%, 100% 95%, 0% 100%);
+        }
+        /* Number Counter */
+        
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+        /* Cursor Dot */
+        
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: #00d4ff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.15s ease;
+            mix-blend-mode: screen;
+        }
+        
+        .cursor-ring {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(0, 212, 255, 0.4);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 99998;
+            transition: all 0.2s ease;
+            mix-blend-mode: screen;
+        }
+        
+        .cursor-ring.hover {
+            width: 60px;
+            height: 60px;
+            border-color: rgba(0, 212, 255, 0.7);
+        }
+        /* Menu Item Hover */
+        
+        .menu-item {
+            border-bottom: 1px solid rgba(0, 119, 230, 0.1);
+            transition: all 0.4s ease;
+        }
+        
+        .menu-item:hover {
+            border-bottom-color: rgba(0, 212, 255, 0.4);
+            background: rgba(0, 119, 230, 0.03);
+        }
+        
+        .menu-item:hover .menu-price {
+            color: #00d4ff;
+        }
+        
+        .menu-item:hover .menu-dots {
+            background: repeating-linear-gradient(90deg, #0077e6 0, #0077e6 4px, transparent 4px, transparent 10px);
+        }
+        /* Vertical Text */
+        
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        /* Loading Screen */
+        
+        @keyframes loaderSpin {
+            0% {
+                transform: rotate(0deg)
+            }
+            100% {
+                transform: rotate(360deg)
+            }
+        }
+        
+        @keyframes loaderFade {
+            0% {
+                opacity: 1
+            }
+            80% {
+                opacity: 1
+            }
+            100% {
+                opacity: 0;
+                visibility: hidden
+            }
+        }
+        
+        .loader {
+            animation: loaderFade 2s ease forwards;
+        }
+        
+        .loader-ring {
+            width: 60px;
+            height: 60px;
+            border: 2px solid transparent;
+            border-top: 2px solid #0077e6;
+            border-right: 2px solid #00d4ff;
+            border-radius: 50%;
+            animation: loaderSpin 1s linear infinite;
+        }
+        /* Horizontal Scroll Section */
+        
+        .horizontal-scroll-container {
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .horizontal-scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+        /* Glassmorphism */
+        
+        .glass {
+            background: rgba(10, 10, 15, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 119, 230, 0.1);
+        }
+        /* Text Stroke */
+        
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(0, 119, 230, 0.4);
+            color: transparent;
+        }
+        
+        .text-stroke:hover {
+            -webkit-text-stroke: 1px #00d4ff;
+            color: rgba(0, 212, 255, 0.05);
+        }
+        /* Particle */
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #0077e6;
+            border-radius: 50%;
+            animation: particleFloat linear infinite;
+        }
+    </style>
+</head>
+
+<body class="noise">
+
+    <!-- Loading Screen -->
+    <div id="loader" class="loader fixed inset-0 z-[100000] bg-noir-950 flex items-center justify-center flex-col gap-6">
+        <div class="loader-ring"></div>
+        <span class="font-display text-noir-200 text-sm tracking-[0.3em] uppercase">NOIR BLU</span>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden lg:block" id="cursorDot"></div>
+    <div class="cursor-ring hidden lg:block" id="cursorRing"></div>
+
+    <!-- Floating Particles -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[9999] transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-10 h-10">
+                    <div class="absolute inset-0 border border-blu-500 rotate-45 group-hover:rotate-[135deg] transition-transform duration-700"></div>
+                    <div class="absolute inset-[3px] border border-accent rotate-45 group-hover:rotate-[225deg] transition-transform duration-700 delay-75"></div>
+                    <span class="absolute inset-0 flex items-center justify-center font-display text-accent font-bold text-sm">N</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display text-lg font-bold tracking-[0.15em] text-noir-50 group-hover:text-accent transition-colors duration-300">NOIR BLU</span>
+                    <span class="text-[9px] tracking-[0.35em] text-noir-300 uppercase -mt-1">Kitchen & Bar</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="#home" class="text-sm font-medium tracking-wider text-noir-200 hover:text-accent transition-colors duration-300 uppercase">Home</a>
+                <a href="#about" class="text-sm font-medium tracking-wider text-noir-200 hover:text-accent transition-colors duration-300 uppercase">About</a>
+                <a href="#menu" class="text-sm font-medium tracking-wider text-noir-200 hover:text-accent transition-colors duration-300 uppercase">Menu</a>
+                <a href="#gallery" class="text-sm font-medium tracking-wider text-noir-200 hover:text-accent transition-colors duration-300 uppercase">Gallery</a>
+                <a href="#contact" class="text-sm font-medium tracking-wider text-noir-200 hover:text-accent transition-colors duration-300 uppercase">Contact</a>
+            </div>
+
+            <!-- Phone + CTA -->
+            <div class="hidden lg:flex items-center gap-6">
+                <a href="tel:+919876543210" class="flex items-center gap-2 text-noir-200 hover:text-accent transition-colors group">
+                    <span class="iconify w-4 h-4" data-icon="lucide:phone"></span>
+                    <span class="text-sm font-medium tracking-wider">+91 98765 43210</span>
+                </a>
+                <a href="#reserve" class="magnetic-btn relative px-6 py-2.5 bg-blu-600 text-white text-sm font-semibold tracking-wider uppercase rounded-none hover:bg-blu-500 transition-colors duration-300">
+        Reserve
+      </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobileMenuBtn" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 group">
+      <span class="w-6 h-[1.5px] bg-noir-100 transition-all duration-300 group-hover:bg-accent" id="bar1"></span>
+      <span class="w-4 h-[1.5px] bg-noir-100 transition-all duration-300 group-hover:bg-accent group-hover:w-6" id="bar2"></span>
+      <span class="w-6 h-[1.5px] bg-noir-100 transition-all duration-300 group-hover:bg-accent" id="bar3"></span>
+    </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="lg:hidden fixed inset-0 bg-noir-950/98 backdrop-blur-xl -translate-y-full transition-transform duration-700 ease-[cubic-bezier(0.77,0,0.175,1)] z-50">
+            <div class="flex flex-col items-center justify-center h-full gap-8">
+                <a href="#home" class="mobile-nav-link font-display text-4xl font-bold text-noir-100 hover:text-accent transition-colors">Home</a>
+                <a href="#about" class="mobile-nav-link font-display text-4xl font-bold text-noir-100 hover:text-accent transition-colors">About</a>
+                <a href="#menu" class="mobile-nav-link font-display text-4xl font-bold text-noir-100 hover:text-accent transition-colors">Menu</a>
+                <a href="#gallery" class="mobile-nav-link font-display text-4xl font-bold text-noir-100 hover:text-accent transition-colors">Gallery</a>
+                <a href="#contact" class="mobile-nav-link font-display text-4xl font-bold text-noir-100 hover:text-accent transition-colors">Contact</a>
+                <div class="mt-6 glow-line w-32"></div>
+                <a href="tel:+919876543210" class="flex items-center gap-3 text-accent text-lg mt-2">
+                    <span class="iconify w-5 h-5" data-icon="lucide:phone"></span> +91 98765 43210
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="home" class="relative min-h-screen flex items-center hero-gradient overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 right-10 w-72 h-72 bg-blu-600/5 rounded-full blur-[100px] float"></div>
+        <div class="absolute bottom-20 left-10 w-96 h-96 bg-accent/3 rounded-full blur-[120px] float float-delay-1"></div>
+
+        <!-- Vertical Side Text -->
+        <div class="hidden xl:block absolute left-8 top-1/2 -translate-y-1/2 vertical-text text-noir-400 text-xs tracking-[0.5em] uppercase">
+            Est. 2024 — Fine Dining
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 w-full pt-20">
+            <div class="grid lg:grid-cols-12 gap-8 items-center min-h-[80vh]">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="reveal">
+                        <span class="inline-flex items-center gap-3 text-xs tracking-[0.4em] text-accent uppercase font-medium">
+            <span class="w-8 h-[1px] bg-accent"></span> Culinary Excellence
+                        </span>
+                    </div>
+
+                    <h1 class="reveal font-display text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-bold leading-[0.85] tracking-tight">
+                        <span class="text-noir-50">Taste</span><br>
+                        <span class="text-stroke transition-all duration-500">The</span>
+                        <span class="text-noir-50"> Art</span><br>
+                        <span class="font-elegant font-light italic text-accent text-5xl md:text-6xl lg:text-7xl xl:text-8xl">of Flavor</span>
+                    </h1>
+
+                    <p class="reveal text-noir-300 text-lg md:text-xl max-w-lg leading-relaxed font-light">
+                        Where midnight blue meets the darkest noir — an extraordinary dining experience crafted for the senses.
+                    </p>
+
+                    <div class="reveal flex flex-wrap gap-4 items-center pt-4">
+                        <a href="#menu" class="magnetic-btn relative px-8 py-4 bg-accent text-noir-950 font-semibold text-sm tracking-[0.2em] uppercase hover:bg-blu-300 transition-all duration-300">
+            Explore Menu
+          </a>
+                        <a href="#about" class="group flex items-center gap-3 px-6 py-4 border border-noir-700 hover:border-accent/50 text-noir-200 text-sm tracking-[0.2em] uppercase transition-all duration-300">
+            Our Story
+            <span class="iconify w-4 h-4 group-hover:translate-x-2 transition-transform duration-300" data-icon="lucide:arrow-right"></span>
+          </a>
+                    </div>
+                </div>
+
+                <!-- Right Image -->
+                <div class="lg:col-span-5 relative">
+                    <div class="reveal img-reveal relative rounded-sm overflow-hidden aspect-[3/4]">
+                        <img src="https://picsum.photos/seed/noirblu-hero/600/800.jpg" alt="Fine Dining" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-transparent to-transparent"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-noir-950/30 to-transparent"></div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -left-6 glass rounded-sm p-5 glow-pulse">
+                        <div class="text-accent font-display text-3xl font-bold">15+</div>
+                        <div class="text-noir-300 text-xs tracking-wider uppercase mt-1">Years of Excellence</div>
+                    </div>
+                    <!-- Corner Accent -->
+                    <div class="absolute -top-3 -right-3 w-16 h-16 border-t border-r border-accent/40"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3">
+            <span class="text-noir-400 text-[10px] tracking-[0.4em] uppercase">Scroll</span>
+            <div class="w-[1px] h-12 bg-gradient-to-b from-accent to-transparent relative overflow-hidden">
+                <div class="w-full h-4 bg-accent absolute top-0 animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MARQUEE STRIP ========== -->
+    <div class="relative py-6 bg-noir-900/50 border-y border-blu-800/20 overflow-hidden">
+        <div class="marquee-track flex items-center gap-12 whitespace-nowrap" style="width: max-content;">
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Fine Dining</span>
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Craft Cocktails</span>
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Private Events</span>
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Tasting Menu</span>
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Wine Pairing</span>
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Chef's Table</span>
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Fine Dining</span>
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Craft Cocktails</span>
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Private Events</span>
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Tasting Menu</span>
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Wine Pairing</span>
+            <span class="text-noir-400 text-sm tracking-[0.3em] uppercase flex items-center gap-4"><span class="w-1.5 h-1.5 bg-accent rounded-full"></span> Chef's Table</span>
+        </div>
+    </div>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section id="about" class="relative py-32 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-blu-800/30 to-transparent"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Section Label -->
+            <div class="reveal flex items-center gap-4 mb-20">
+                <span class="text-accent font-display text-7xl font-bold opacity-20">01</span>
+                <div>
+                    <span class="text-xs tracking-[0.4em] text-blu-400 uppercase">Our Philosophy</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-noir-50 mt-2">The Story Behind<br><span class="font-elegant italic font-light text-accent">Every Plate</span></h2>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Grid -->
+                <div class="reveal grid grid-cols-2 gap-4">
+                    <div class="img-reveal space-y-4">
+                        <div class="rounded-sm overflow-hidden aspect-[3/4]">
+                            <img src="https://picsum.photos/seed/noirblu-about1/400/533.jpg" alt="Kitchen" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+                        </div>
+                        <div class="glass rounded-sm p-4 text-center">
+                            <div class="font-display text-2xl font-bold text-accent">200+</div>
+                            <div class="text-noir-400 text-xs tracking-wider uppercase mt-1">Recipes Created</div>
+                        </div>
+                    </div>
+                    <div class="img-reveal space-y-4 pt-8">
+                        <div class="glass rounded-sm p-4 text-center">
+                            <div class="font-display text-2xl font-bold text-accent">4.9</div>
+                            <div class="text-noir-400 text-xs tracking-wider uppercase mt-1">Customer Rating</div>
+                        </div>
+                        <div class="rounded-sm overflow-hidden aspect-[3/4]">
+                            <img src="https://picsum.photos/seed/noirblu-about2/400/533.jpg" alt="Plating" class="w-full h-full object-cover hover:scale-110 transition-transform duration-700">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Content -->
+                <div class="space-y-8">
+                    <p class="reveal text-noir-200 text-lg leading-relaxed font-light">
+                        At <span class="text-accent font-medium">NOIR BLU</span>, we don't just serve food — we curate experiences. Every ingredient is handpicked from local farms, every technique perfected over decades, every presentation a work of art.
+                    </p>
+                    <p class="reveal text-noir-300 leading-relaxed">
+                        Founded in the heart of the city, our kitchen bridges the gap between traditional culinary wisdom and modern innovation. The deep blue of our identity reflects the depth of ocean-fresh ingredients; the noir, the bold intensity of flavors we create.
+                    </p>
+
+                    <!-- Stats Row -->
+                    <div class="reveal grid grid-cols-3 gap-6 pt-8 border-t border-blu-800/20">
+                        <div class="text-center">
+                            <div class="font-display text-3xl font-bold text-noir-50 counter" data-target="15">0</div>
+                            <div class="text-noir-400 text-xs tracking-wider uppercase mt-2">Years</div>
+                        </div>
+                        <div class="text-center border-x border-blu-800/20">
+                            <div class="font-display text-3xl font-bold text-noir-50 counter" data-target="50">0</div>
+                            <div class="text-noir-400 text-xs tracking-wider uppercase mt-2">Team Members</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="font-display text-3xl font-bold text-noir-50 counter" data-target="12">0</div>
+                            <div class="text-noir-400 text-xs tracking-wider uppercase mt-2">Awards</div>
+                        </div>
+                    </div>
+
+                    <a href="#" class="reveal magnetic-btn inline-flex items-center gap-3 px-8 py-4 border border-accent/30 text-accent text-sm tracking-[0.2em] uppercase hover:bg-accent/10 transition-all duration-300 mt-4">
+          Read Full Story
+          <span class="iconify w-4 h-4" data-icon="lucide:arrow-up-right"></span>
+        </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SIGNATURE DISHES ========== -->
+    <section id="menu" class="relative py-32 bg-noir-900/30">
+        <div class="absolute top-0 left-0 w-full glow-line"></div>
+        <div class="absolute bottom-0 right-20 w-80 h-80 bg-blu-600/5 rounded-full blur-[100px]"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal flex items-center gap-4 mb-6">
+                <span class="text-accent font-display text-7xl font-bold opacity-20">02</span>
+                <div>
+                    <span class="text-xs tracking-[0.4em] text-blu-400 uppercase">Curated Selection</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-noir-50 mt-2">Signature <span class="font-elegant italic font-light text-accent">Dishes</span></h2>
+                </div>
+            </div>
+            <p class="reveal text-noir-400 max-w-2xl mb-16 text-lg font-light">Each dish is a chapter in our story — bold, nuanced, and unforgettable.</p>
+
+            <!-- Menu Items -->
+            <div class="stagger-children space-y-0">
+                <div class="reveal menu-item group flex flex-col md:flex-row md:items-center gap-4 md:gap-8 py-8 px-4 cursor-pointer">
+                    <div class="md:w-16 text-noir-500 font-display text-sm">01</div>
+                    <div class="flex-1">
+                        <h3 class="font-display text-2xl font-bold text-noir-50 group-hover:text-accent transition-colors duration-300">Midnight Truffle Risotto</h3>
+                        <p class="text-noir-400 text-sm mt-1 font-light">Black truffle, arborio rice, parmesan foam, gold leaf</p>
+                    </div>
+                    <div class="menu-dots hidden md:block flex-1 h-[1px] bg-noir-800 transition-all duration-500"></div>
+                    <div class="menu-price font-display text-xl font-bold text-noir-300 transition-colors duration-300">₹1,850</div>
+                </div>
+
+                <div class="reveal menu-item group flex flex-col md:flex-row md:items-center gap-4 md:gap-8 py-8 px-4 cursor-pointer">
+                    <div class="md:w-16 text-noir-500 font-display text-sm">02</div>
+                    <div class="flex-1">
+                        <h3 class="font-display text-2xl font-bold text-noir-50 group-hover:text-accent transition-colors duration-300">Ocean Blue Lobster</h3>
+                        <p class="text-noir-400 text-sm mt-1 font-light">Grilled lobster tail, saffron bisque, micro herbs, citrus zest</p>
+                    </div>
+                    <div class="menu-dots hidden md:block flex-1 h-[1px] bg-noir-800 transition-all duration-500"></div>
+                    <div class="menu-price font-display text-xl font-bold text-noir-300 transition-colors duration-300">₹2,450</div>
+                </div>
+
+                <div class="reveal menu-item group flex flex-col md:flex-row md:items-center gap-4 md:gap-8 py-8 px-4 cursor-pointer">
+                    <div class="md:w-16 text-noir-500 font-display text-sm">03</div>
+                    <div class="flex-1">
+                        <h3 class="font-display text-2xl font-bold text-noir-50 group-hover:text-accent transition-colors duration-300">Noir Wagyu Steak</h3>
+                        <p class="text-noir-400 text-sm mt-1 font-light">A5 wagyu, charcoal glaze, truffle jus, roasted bone marrow</p>
+                    </div>
+                    <div class="menu-dots hidden md:block flex-1 h-[1px] bg-noir-800 transition-all duration-500"></div>
+                    <div class="menu-price font-display text-xl font-bold text-noir-300 transition-colors duration-300">₹4,200</div>
+                </div>
+
+                <div class="reveal menu-item group flex flex-col md:flex-row md:items-center gap-4 md:gap-8 py-8 px-4 cursor-pointer">
+                    <div class="md:w-16 text-noir-500 font-display text-sm">04</div>
+                    <div class="flex-1">
+                        <h3 class="font-display text-2xl font-bold text-noir-50 group-hover:text-accent transition-colors duration-300">Blue Velvet Dessert</h3>
+                        <p class="text-noir-400 text-sm mt-1 font-light">Butterfly pea flower mousse, dark chocolate, edible flowers</p>
+                    </div>
+                    <div class="menu-dots hidden md:block flex-1 h-[1px] bg-noir-800 transition-all duration-500"></div>
+                    <div class="menu-price font-display text-xl font-bold text-noir-300 transition-colors duration-300">₹950</div>
+                </div>
+
+                <div class="reveal menu-item group flex flex-col md:flex-row md:items-center gap-4 md:gap-8 py-8 px-4 cursor-pointer border-b-0">
+                    <div class="md:w-16 text-noir-500 font-display text-sm">05</div>
+                    <div class="flex-1">
+                        <h3 class="font-display text-2xl font-bold text-noir-50 group-hover:text-accent transition-colors duration-300">Sapphire Cocktail Platter</h3>
+                        <p class="text-noir-400 text-sm mt-1 font-light">Blue curacao infusions, gin botanicals, smoke presentation</p>
+                    </div>
+                    <div class="menu-dots hidden md:block flex-1 h-[1px] bg-noir-800 transition-all duration-500"></div>
+                    <div class="menu-price font-display text-xl font-bold text-noir-300 transition-colors duration-300">₹1,600</div>
+                </div>
+            </div>
+
+            <div class="reveal mt-12 text-center">
+                <a href="#" class="magnetic-btn inline-flex items-center gap-3 px-10 py-4 bg-blu-600 text-white font-semibold text-sm tracking-[0.2em] uppercase hover:bg-accent hover:text-noir-950 transition-all duration-300">
+        Full Menu
+        <span class="iconify w-4 h-4" data-icon="lucide:arrow-right"></span>
+      </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GALLERY - HORIZONTAL SCROLL ========== -->
+    <section id="gallery" class="relative py-32 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-blu-800/30 to-transparent"></div>
+
+        <div class="max-w-7xl mx-auto px-6 mb-12">
+            <div class="reveal flex items-center gap-4 mb-6">
+                <span class="text-accent font-display text-7xl font-bold opacity-20">03</span>
+                <div>
+                    <span class="text-xs tracking-[0.4em] text-blu-400 uppercase">Visual Journey</span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-noir-50 mt-2">The <span class="font-elegant italic font-light text-accent">Gallery</span></h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="horizontal-scroll-container flex gap-6 px-6 pb-8" id="galleryScroll">
+            <div class="flex-shrink-0 w-72 md:w-96 group">
+                <div class="overflow-hidden rounded-sm aspect-[4/5] relative">
+                    <img src="https://picsum.photos/seed/noirblu-g1/500/625.jpg" alt="Dish 1" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <span class="font-display text-lg text-white">Truffle Dreams</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-shrink-0 w-72 md:w-96 group">
+                <div class="overflow-hidden rounded-sm aspect-[4/5] relative">
+                    <img src="https://picsum.photos/seed/noirblu-g2/500/625.jpg" alt="Dish 2" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <span class="font-display text-lg text-white">Ocean Fresh</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-shrink-0 w-72 md:w-96 group">
+                <div class="overflow-hidden rounded-sm aspect-[4/5] relative">
+                    <img src="https://picsum.photos/seed/noirblu-g3/500/625.jpg" alt="Dish 3" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <span class="font-display text-lg text-white">Night Bar</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-shrink-0 w-72 md:w-96 group">
+                <div class="overflow-hidden rounded-sm aspect-[4/5] relative">
+                    <img src="https://picsum.photos/seed/noirblu-g4/500/625.jpg" alt="Dish 4" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <span class="font-display text-lg text-white">Blue Saffron</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-shrink-0 w-72 md:w-96 group">
+                <div class="overflow-hidden rounded-sm aspect-[4/5] relative">
+                    <img src="https://picsum.photos/seed/noirblu-g5/500/625.jpg" alt="Dish 5" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-noir-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end p-6">
+                        <span class="font-display text-lg text-white">Art Plating</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Hint -->
+        <div class="reveal flex items-center justify-center gap-3 mt-6 text-noir-500 text-xs tracking-wider uppercase">
+            <span class="iconify w-4 h-4" data-icon="lucide:move-horizontal"></span> Drag to explore
+        </div>
+    </section>
+
+    <!-- ========== CHEF SECTION ========== -->
+    <section class="relative py-32 bg-noir-900/30 overflow-hidden">
+        <div class="absolute top-0 left-0 w-full glow-line"></div>
+        <div class="absolute -right-32 top-1/2 -translate-y-1/2 w-96 h-96 bg-blu-600/5 rounded-full blur-[120px]"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Chef Image -->
+                <div class="lg:col-span-5 reveal">
+                    <div class="relative">
+                        <div class="img-reveal rounded-sm overflow-hidden aspect-[3/4]">
+                            <img src="https://picsum.photos/seed/noirblu-chef/500/667.jpg" alt="Head Chef" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-noir-950 via-transparent to-noir-950/20"></div>
+                        </div>
+                        <!-- Decorative Frame -->
+                        <div class="absolute -top-4 -left-4 w-full h-full border border-accent/20 rounded-sm -z-10"></div>
+                        <div class="absolute -bottom-4 -right-4 w-20 h-20 border-b-2 border-r-2 border-accent/40"></div>
+                    </div>
+                </div>
+
+                <!-- Chef Info -->
+                <div class="lg:col-span-7 space-y-8">
+                    <div class="reveal">
+                        <span class="text-xs tracking-[0.4em] text-blu-400 uppercase flex items-center gap-3">
+            <span class="w-8 h-[1px] bg-accent"></span> Meet The Chef
+                        </span>
+                    </div>
+                    <h2 class="reveal font-display text-4xl md:text-5xl font-bold text-noir-50">
+                        Chef Arjun <span class="font-elegant italic font-light text-accent">Mehta</span>
+                    </h2>
+                    <p class="reveal text-noir-300 text-lg leading-relaxed font-light">
+                        With two Michelin stars and 18 years of global experience — from Tokyo's sushi temples to Paris's grand bistros — Chef Arjun brings a singular vision to NOIR BLU. His philosophy: <span class="text-accent">"Let the ingredient speak, but give it a voice worth hearing."</span>
+                    </p>
+                    <p class="reveal text-noir-400 leading-relaxed">
+                        Trained at Le Cordon Bleu, he has worked alongside culinary legends before returning to India to create something uniquely his own — a fusion of technique, tradition, and fearless creativity.
+                    </p>
+
+                    <div class="reveal flex flex-wrap gap-6 pt-4">
+                        <div class="glass rounded-sm px-6 py-4 text-center">
+                            <div class="font-display text-xl font-bold text-accent">2</div>
+                            <div class="text-noir-400 text-[10px] tracking-wider uppercase mt-1">Michelin Stars</div>
+                        </div>
+                        <div class="glass rounded-sm px-6 py-4 text-center">
+                            <div class="font-display text-xl font-bold text-accent">18</div>
+                            <div class="text-noir-400 text-[10px] tracking-wider uppercase mt-1">Years Exp</div>
+                        </div>
+                        <div class="glass rounded-sm px-6 py-4 text-center">
+                            <div class="font-display text-xl font-bold text-accent">5</div>
+                            <div class="text-noir-400 text-[10px] tracking-wider uppercase mt-1">Countries</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="relative py-32">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-blu-800/30 to-transparent"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal text-center mb-20">
+                <span class="text-xs tracking-[0.4em] text-blu-400 uppercase">What They Say</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-noir-50 mt-4">Guest <span class="font-elegant italic font-light text-accent">Experiences</span></h2>
+            </div>
+
+            <div class="stagger-children grid md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="reveal tilt-card glass rounded-sm p-8 relative group hover:-translate-y-2">
+                    <div class="absolute top-6 right-6 font-display text-6xl text-accent/10 leading-none">"</div>
+                    <div class="flex items-center gap-1 mb-6">
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="text-noir-200 font-light leading-relaxed mb-8">"An extraordinary evening. The Midnight Truffle Risotto literally changed how I think about food. The ambiance is dark, moody, and absolutely captivating."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden border border-accent/30">
+                            <img src="https://picsum.photos/seed/noirblu-t1/100/100.jpg" alt="Guest" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="text-noir-100 font-medium text-sm">Priya Sharma</div>
+                            <div class="text-noir-500 text-xs">Food Critic, Mumbai</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 - Featured -->
+                <div class="reveal tilt-card relative rounded-sm p-8 md:-translate-y-4 group hover:-translate-y-6 transition-transform duration-500" style="background: linear-gradient(135deg, rgba(0,119,230,0.15), rgba(10,10,15,0.9)); border: 1px solid rgba(0,212,255,0.2);">
+                    <div class="absolute top-6 right-6 font-display text-6xl text-accent/20 leading-none">"</div>
+                    <div class="flex items-center gap-1 mb-6">
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="text-noir-100 font-light leading-relaxed mb-8">"NOIR BLU isn't a restaurant — it's an experience. The Noir Wagyu was the best steak I've ever had, anywhere in the world. Chef Arjun is a genius."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden border border-accent/50">
+                            <img src="https://picsum.photos/seed/noirblu-t2/100/100.jpg" alt="Guest" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="text-noir-50 font-medium text-sm">Vikram Patel</div>
+                            <div class="text-accent/70 text-xs">CEO, TechVentures</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="reveal tilt-card glass rounded-sm p-8 relative group hover:-translate-y-2">
+                    <div class="absolute top-6 right-6 font-display text-6xl text-accent/10 leading-none">"</div>
+                    <div class="flex items-center gap-1 mb-6">
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                        <span class="iconify w-4 h-4 text-accent" data-icon="lucide:star"></span>
+                    </div>
+                    <p class="text-noir-200 font-light leading-relaxed mb-8">"We hosted our anniversary dinner here and it was pure magic. The Blue Velvet dessert alone is worth the visit. Impeccable service and stunning cocktails."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden border border-accent/30">
+                            <img src="https://picsum.photos/seed/noirblu-t3/100/100.jpg" alt="Guest" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <div class="text-noir-100 font-medium text-sm">Ananya & Rohan</div>
+                            <div class="text-noir-500 text-xs">Regular Guests</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== RESERVATION CTA ========== -->
+    <section id="reserve" class="relative py-32 overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://picsum.photos/seed/noirblu-cta/1600/800.jpg" alt="Restaurant Ambiance" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-noir-950/85"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-noir-950 via-noir-950/60 to-noir-950"></div>
+        </div>
+        <div class="absolute inset-0" style="background: radial-gradient(ellipse at 70% 50%, rgba(0,119,230,0.1) 0%, transparent 60%);"></div>
+
+        <div class="relative max-w-4xl mx-auto px-6 text-center">
+            <div class="reveal">
+                <span class="text-xs tracking-[0.4em] text-accent uppercase flex items-center justify-center gap-3 mb-6">
+        <span class="w-8 h-[1px] bg-accent"></span> Reserve Your Experience
+                <span class="w-8 h-[1px] bg-accent"></span>
+                </span>
+            </div>
+            <h2 class="reveal font-display text-5xl md:text-6xl lg:text-7xl font-bold text-noir-50 leading-[0.9]">
+                Your Table<br><span class="font-elegant italic font-light text-accent">Awaits</span>
+            </h2>
+            <p class="reveal text-noir-300 text-lg mt-8 max-w-2xl mx-auto font-light leading-relaxed">
+                Secure your place for an unforgettable evening. Walk-ins welcome, but reservations are recommended for the full NOIR BLU experience.
+            </p>
+
+            <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4 mt-12">
+                <a href="tel:+919876543210" class="magnetic-btn flex items-center gap-3 px-8 py-4 bg-accent text-noir-950 font-semibold text-sm tracking-[0.2em] uppercase hover:bg-blu-300 transition-all duration-300">
+                    <span class="iconify w-5 h-5" data-icon="lucide:phone"></span> Call to Reserve
+                </a>
+                <a href="#" class="magnetic-btn flex items-center gap-3 px-8 py-4 border border-noir-400 text-noir-200 text-sm tracking-[0.2em] uppercase hover:border-accent hover:text-accent transition-all duration-300">
+                    <span class="iconify w-5 h-5" data-icon="lucide:calendar"></span> Book Online
+                </a>
+            </div>
+
+            <div class="reveal flex items-center justify-center gap-8 mt-12 text-noir-400 text-sm">
+                <span class="flex items-center gap-2"><span class="iconify w-4 h-4 text-accent" data-icon="lucide:clock"></span> Tue–Sun, 6PM–11PM</span>
+                <span class="flex items-center gap-2"><span class="iconify w-4 h-4 text-accent" data-icon="lucide:map-pin"></span> Bandra, Mumbai</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT & MAP ========== -->
+    <section id="contact" class="relative py-32 bg-noir-900/30">
+        <div class="absolute top-0 left-0 w-full glow-line"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="reveal text-center mb-20">
+                <span class="text-xs tracking-[0.4em] text-blu-400 uppercase">Get In Touch</span>
+                <h2 class="font-display text-4xl md:text-5xl font-bold text-noir-50 mt-4">Find <span class="font-elegant italic font-light text-accent">Us</span></h2>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-8">
+                    <div class="reveal glass rounded-sm p-8 group hover:border-accent/20 transition-colors duration-300">
+                        <div class="flex items-start gap-5">
+                            <div class="w-12 h-12 rounded-full border border-accent/30 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/10 transition-colors">
+                                <span class="iconify w-5 h-5 text-accent" data-icon="lucide:map-pin"></span>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg font-bold text-noir-50 mb-2">Address</h4>
+                                <p class="text-noir-300 font-light leading-relaxed">42, Blue Moon Lane, Turner Road,<br>Bandra West, Mumbai — 400050</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal glass rounded-sm p-8 group hover:border-accent/20 transition-colors duration-300">
+                        <div class="flex items-start gap-5">
+                            <div class="w-12 h-12 rounded-full border border-accent/30 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/10 transition-colors">
+                                <span class="iconify w-5 h-5 text-accent" data-icon="lucide:phone"></span>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg font-bold text-noir-50 mb-2">Phone</h4>
+                                <a href="tel:+919876543210" class="text-noir-300 font-light text-lg hover:text-accent transition-colors">+91 98765 43210</a><br>
+                                <a href="tel:+912222334455" class="text-noir-400 font-light hover:text-accent transition-colors">+91 22 2233 4455</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal glass rounded-sm p-8 group hover:border-accent/20 transition-colors duration-300">
+                        <div class="flex items-start gap-5">
+                            <div class="w-12 h-12 rounded-full border border-accent/30 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/10 transition-colors">
+                                <span class="iconify w-5 h-5 text-accent" data-icon="lucide:clock"></span>
+                            </div>
+                            <div>
+                                <h4 class="font-display text-lg font-bold text-noir-50 mb-2">Hours</h4>
+                                <p class="text-noir-300 font-light">Tuesday – Sunday: 6:00 PM – 11:00 PM<br><span class="text-noir-500">Monday: Closed</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="reveal flex items-center gap-4 pt-4">
+                        <a href="#" class="w-11 h-11 border border-noir-700 rounded-full flex items-center justify-center text-noir-400 hover:border-accent hover:text-accent hover:scale-110 transition-all duration-300">
+                            <span class="iconify w-4 h-4" data-icon="lucide:instagram"></span>
+                        </a>
+                        <a href="#" class="w-11 h-11 border border-noir-700 rounded-full flex items-center justify-center text-noir-400 hover:border-accent hover:text-accent hover:scale-110 transition-all duration-300">
+                            <span class="iconify w-4 h-4" data-icon="lucide:facebook"></span>
+                        </a>
+                        <a href="#" class="w-11 h-11 border border-noir-700 rounded-full flex items-center justify-center text-noir-400 hover:border-accent hover:text-accent hover:scale-110 transition-all duration-300">
+                            <span class="iconify w-4 h-4" data-icon="lucide:twitter"></span>
+                        </a>
+                        <a href="#" class="w-11 h-11 border border-noir-700 rounded-full flex items-center justify-center text-noir-400 hover:border-accent hover:text-accent hover:scale-110 transition-all duration-300">
+                            <span class="iconify w-4 h-4" data-icon="lucide:youtube"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Map / Image -->
+                <div class="reveal">
+                    <div class="rounded-sm overflow-hidden border border-blu-800/20 aspect-square relative group">
+                        <img src="https://picsum.photos/seed/noirblu-map/700/700.jpg" alt="Location" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-noir-950/40 group-hover:bg-noir-950/20 transition-colors duration-500"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full border-2 border-accent flex items-center justify-center glow-pulse cursor-pointer hover:scale-110 transition-transform duration-300">
+                                <span class="iconify w-6 h-6 text-accent" data-icon="lucide:map-pin"></span>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-6 left-6 right-6 glass rounded-sm p-4 text-center">
+                            <span class="text-noir-200 text-sm font-medium">Tap to open in Maps</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="relative pt-20 pb-8 bg-noir-950">
+        <div class="absolute top-0 left-0 w-full glow-line"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-12 mb-16">
+                <!-- Logo & Tagline -->
+                <div class="md:col-span-5 space-y-6">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="relative w-10 h-10">
+                            <div class="absolute inset-0 border border-blu-500 rotate-45"></div>
+                            <div class="absolute inset-[3px] border border-accent rotate-45"></div>
+                            <span class="absolute inset-0 flex items-center justify-center font-display text-accent font-bold text-sm">N</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-display text-lg font-bold tracking-[0.15em] text-noir-50">NOIR BLU</span>
+                            <span class="text-[9px] tracking-[0.35em] text-noir-300 uppercase -mt-1">Kitchen & Bar</span>
+                        </div>
+                    </a>
+                    <p class="text-noir-400 font-light leading-relaxed max-w-sm">
+                        Where the depth of night meets the brilliance of blue — a culinary destination that redefines fine dining in Mumbai.
+                    </p>
+                    <a href="tel:+919876543210" class="inline-flex items-center gap-2 text-accent text-lg font-medium hover:underline">
+                        <span class="iconify w-5 h-5" data-icon="lucide:phone"></span> +91 98765 43210
+                    </a>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="md:col-span-3 md:col-start-7">
+                    <h4 class="font-display text-sm font-bold tracking-[0.2em] text-noir-200 uppercase mb-6">Navigate</h4>
+                    <div class="space-y-3">
+                        <a href="#home" class="block text-noir-400 hover:text-accent transition-colors text-sm">Home</a>
+                        <a href="#about" class="block text-noir-400 hover:text-accent transition-colors text-sm">Our Story</a>
+                        <a href="#menu" class="block text-noir-400 hover:text-accent transition-colors text-sm">Menu</a>
+                        <a href="#gallery" class="block text-noir-400 hover:text-accent transition-colors text-sm">Gallery</a>
+                        <a href="#contact" class="block text-noir-400 hover:text-accent transition-colors text-sm">Contact</a>
+                    </div>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="md:col-span-4">
+                    <h4 class="font-display text-sm font-bold tracking-[0.2em] text-noir-200 uppercase mb-6">Stay Updated</h4>
+                    <p class="text-noir-400 text-sm mb-4 font-light">Get exclusive offers, new menu alerts, and event invites.</p>
+                    <div class="flex">
+                        <input type="email" placeholder="your@email.com" class="flex-1 bg-noir-900 border border-noir-700 px-4 py-3 text-sm text-noir-200 placeholder-noir-500 focus:outline-none focus:border-accent/50 transition-colors">
+                        <button class="px-5 py-3 bg-accent text-noir-950 font-semibold text-sm hover:bg-blu-300 transition-colors">
+            <span class="iconify w-5 h-5" data-icon="lucide:arrow-right"></span>
+          </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-noir-800/50 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-noir-500 text-xs tracking-wider">© 2024 NOIR BLU Kitchen & Bar. All rights reserved.</p>
+                <div class="flex items-center gap-6 text-noir-500 text-xs">
+                    <a href="#" class="hover:text-accent transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-accent transition-colors">Terms</a>
+                    <a href="#" class="hover:text-accent transition-colors">Careers</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== BACK TO TOP ========== -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-noir-900/80 border border-blu-800/30 rounded-full flex items-center justify-center text-accent hover:bg-accent hover:text-noir-950 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none z-[9990] backdrop-blur-sm">
+  <span class="iconify w-5 h-5" data-icon="lucide:arrow-up"></span>
+</button>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ===== LOADER =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.display = 'none';
+            }, 2000);
+        });
+
+        // ===== CUSTOM CURSOR =====
+        const dot = document.getElementById('cursorDot');
+        const ring = document.getElementById('cursorRing');
+        let mouseX = 0,
+            mouseY = 0,
+            ringX = 0,
+            ringY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            if (dot) {
+                dot.style.left = mouseX - 4 + 'px';
+                dot.style.top = mouseY - 4 + 'px';
+            }
+        });
+
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
+            if (ring) {
+                ring.style.left = ringX - 20 + 'px';
+                ring.style.top = ringY - 20 + 'px';
+            }
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, button, .tilt-card, .menu-item').forEach(el => {
+            el.addEventListener('mouseenter', () => ring ? .classList.add('hover'));
+            el.addEventListener('mouseleave', () => ring ? .classList.remove('hover'));
+        });
+
+        // ===== PARTICLES =====
+        const particleContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = (60 + Math.random() * 40) + '%';
+            p.style.animationDuration = (8 + Math.random() * 15) + 's';
+            p.style.animationDelay = Math.random() * 10 + 's';
+            p.style.width = (1 + Math.random() * 2) + 'px';
+            p.style.height = p.style.width;
+            p.style.opacity = 0.2 + Math.random() * 0.4;
+            particleContainer.appendChild(p);
+        }
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const st = window.scrollY;
+            if (st > 80) {
+                navbar.classList.add('glass');
+                navbar.style.borderBottom = '1px solid rgba(0,119,230,0.1)';
+            } else {
+                navbar.classList.remove('glass');
+                navbar.style.borderBottom = 'none';
+            }
+            lastScroll = st;
+        });
+
+        // ===== MOBILE MENU =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+        let menuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.style.transform = 'translateY(0)';
+                bar1.style.transform = 'rotate(45deg) translate(4px, 4px)';
+                bar2.style.opacity = '0';
+                bar3.style.transform = 'rotate(-45deg) translate(4px, -4px)';
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.style.transform = 'translateY(-100%)';
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+                document.body.style.overflow = '';
+            }
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuOpen = false;
+                mobileMenu.style.transform = 'translateY(-100%)';
+                bar1.style.transform = '';
+                bar2.style.opacity = '1';
+                bar3.style.transform = '';
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ===== REVEAL ON SCROLL =====
+        const revealElements = document.querySelectorAll('.reveal, .img-reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== COUNTER ANIMATION =====
+        const counters = document.querySelectorAll('.counter');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target);
+                    let current = 0;
+                    const increment = target / 60;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = Math.floor(current) + (target > 20 ? '+' : '+');
+                    }, 30);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, {
+            threshold: 0.5
+        });
+        counters.forEach(c => counterObserver.observe(c));
+
+        // ===== TILT CARDS =====
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = '';
+            });
+        });
+
+        // ===== HORIZONTAL DRAG SCROLL =====
+        const galleryScroll = document.getElementById('galleryScroll');
+        let isDown = false,
+            startX, scrollLeft;
+        galleryScroll.addEventListener('mousedown', (e) => {
+            isDown = true;
+            startX = e.pageX - galleryScroll.offsetLeft;
+            scrollLeft = galleryScroll.scrollLeft;
+            galleryScroll.style.cursor = 'grabbing';
+        });
+        galleryScroll.addEventListener('mouseleave', () => {
+            isDown = false;
+            galleryScroll.style.cursor = 'grab';
+        });
+        galleryScroll.addEventListener('mouseup', () => {
+            isDown = false;
+            galleryScroll.style.cursor = 'grab';
+        });
+        galleryScroll.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - galleryScroll.offsetLeft;
+            const walk = (x - startX) * 1.5;
+            galleryScroll.scrollLeft = scrollLeft - walk;
+        });
+        galleryScroll.style.cursor = 'grab';
+
+        // ===== BACK TO TOP =====
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                backToTop.style.opacity = '1';
+                backToTop.style.transform = 'translateY(0)';
+                backToTop.style.pointerEvents = 'auto';
+            } else {
+                backToTop.style.opacity = '0';
+                backToTop.style.transform = 'translateY(16px)';
+                backToTop.style.pointerEvents = 'none';
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ===== SMOOTH ANCHOR SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>
